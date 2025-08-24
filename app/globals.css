@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 100% 98%; /* Very light yellow */
+    --foreground: 220 20% 20%; /* Dark grey for text */
+
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 250 80% 60%; /* Vibrant Purple */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 40 90% 70%; /* Cheerful Orange/Yellow */
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 210 40% 96.1%; /* Keep light grey for muted */
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 120 70% 60%; /* Bright Green */
+    --accent-foreground: 220 20% 20%;
+
+    --destructive: 0 84.2% 60.2%; /* Red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%; /* Light grey border */
+    --input: 214.3 31.8% 91.4%;
+    --ring: 250 80% 60%; /* Primary color for ring */
+
+    --radius: 0.75rem; /* Slightly more rounded corners for pop feel */
+
+    --font-fredoka: "Fredoka", sans-serif;
+  }
+
+  .dark {
+    --background: 220 20% 10%; /* Dark background */
+    --foreground: 40 100% 90%; /* Light yellow text */
+
+    --card: 220 20% 15%;
+    --card-foreground: 40 100% 90%;
+
+    --popover: 220 20% 15%;
+    --popover-foreground: 40 100% 90%;
+
+    --primary: 250 80% 60%; /* Vibrant Purple */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 90% 70%; /* Cheerful Orange/Yellow */
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 120 70% 60%; /* Bright Green */
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 250 80% 60%;
+  }
+}
+
+/* Animated Gradient Background */
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient-background {
+  background: linear-gradient(
+    -45deg,
+    hsl(var(--primary)),
+    hsl(var(--secondary)),
+    hsl(var(--accent)),
+    hsl(var(--primary))
+  );
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+  min-height: 100vh; /* Ensure it covers the full viewport height */
+  width: 100vw; /* Ensure it covers the full viewport width */
+}
+
+/* 新しいキャラクターアニメーション */
+@keyframes float-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px); /* 少し上に浮き上がる */
+  }
+}
+
+.animate-float-subtle {
+  animation: float-subtle 3s infinite ease-in-out; /* 3秒かけてゆっくり浮き沈み */
+}
+
+@layer base {
+  body {
+    @apply text-foreground font-sans;
+  }
+}
